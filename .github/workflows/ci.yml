@@ -1,17 +1,24 @@
-name: AZ401 CI Pipeline
+name: AZ401 Multi-Step Pipeline
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Run test
-        run: echo "AZ-401 CI Pipeline Successful"
+      - name: Check Git Version
+        run: git --version
+
+      - name: Check Runner OS
+        run: uname -a
+
+      - name: Final Message
+        run: echo "AZ-401 Pipeline Completed"
